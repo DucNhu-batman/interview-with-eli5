@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Angular Senior (v22) — Mind Map & Lộ Trình 30 Ngày</title>
+<style>
+  :root {
+    --bg: #0b1020;
+    --surface: #131b31;
+    --surface-2: #1a2440;
+    --border: #2a375c;
+    --text: #e6ecff;
+    --muted: #98a6cc;
+    --accent: #dd0031;
+    --c1: #f43f5e;
+    --c2: #38bdf8;
+    --c3: #a78bfa;
+    --c4: #34d399;
+    --c5: #fbbf24;
+    --c6: #fb923c;
+  }
+  [data-theme="light"] {
+    --bg: #f6f8fc;
+    --surface: #ffffff;
+    --surface-2: #eef2fa;
+    --border: #d5deef;
+    --text: #111827;
+    --muted: #4b5563;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+  }
+  header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 24px;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface);
+    position: sticky;
+    top: 0;
+    z-index: 20;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .badge {
+    background: rgba(221, 0, 49, 0.16);
+    color: #ff4d6d;
+    border: 1px solid rgba(221, 0, 49, 0.45);
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  h1 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+  }
+  .controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .tab-btn, .theme-btn {
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    padding: 7px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    transition: 0.15s ease;
+  }
+  .tab-btn.active {
+    background: #dd0031;
+    border-color: #dd0031;
+    color: #fff;
+  }
+  .tab-btn:hover, .theme-btn:hover { opacity: 0.9; }
+
+  main { padding: 20px 24px 40px; max-width: 1520px; margin: 0 auto; }
+  .view { display: none; }
+  .view.active { display: block; }
+
+  /* Mind Map Layout */
+  .mm-hint {
+    font-size: 13px;
+    color: var(--muted);
+    margin: 0 0 14px;
+  }
+  .mm-canvas-wrap {
+    position: relative;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px 20px;
+    overflow-x: auto;
+  }
+  .mm-grid {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 220px 1fr;
+    align-items: center;
+    gap: 28px;
+    min-width: 1120px;
+    z-index: 2;
+  }
+  svg.mm-lines {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+  }
+  .side-col {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+  }
+  .branch {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+  }
+  .side-col.left .branch { flex-direction: row-reverse; }
+  .center-node {
+    justify-self: center;
+    background: linear-gradient(135deg, #dd0031, #8b5cf6);
+    color: #fff;
+    padding: 18px 20px;
+    border-radius: 16px;
+    text-align: center;
+    font-weight: 800;
+    font-size: 16px;
+    box-shadow: 0 10px 30px rgba(221, 0, 49, 0.28);
+    border: 2px solid rgba(255,255,255,0.22);
+    width: 210px;
+  }
+  .center-node small {
+    display: block;
+    font-weight: 500;
+    font-size: 12px;
+    opacity: 0.9;
+    margin-top: 4px;
+  }
+  .pillar-node {
+    min-width: 195px;
+    max-width: 205px;
+    padding: 11px 14px;
+    border-radius: 12px;
+    background: var(--surface-2);
+    border: 2px solid var(--branch-color);
+    font-weight: 700;
+    font-size: 13.5px;
+    cursor: pointer;
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
+  }
+  .pillar-node:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 16px rgba(0,0,0,0.22);
+  }
+  .leaves {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1;
+  }
+  .leaf-node {
+    padding: 8px 12px;
+    border-radius: 9px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--branch-color);
+    font-size: 12.5px;
+    cursor: pointer;
+    transition: border-color 0.12s ease, background 0.12s ease;
+  }
+  .side-col.left .leaf-node {
+    border-left: 1px solid var(--border);
+    border-right: 3px solid var(--branch-color);
+    text-align: right;
+  }
+  .leaf-node:hover, .leaf-node.selected, .pillar-node.selected {
+    background: var(--surface-2);
+    border-color: var(--branch-color);
+  }
+
+  .detail-panel {
+    margin-top: 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px 20px;
+  }
+  .detail-panel h3 { margin: 0 0 6px; font-size: 15px; }
+  .detail-panel p { margin: 4px 0; font-size: 13.5px; color: var(--muted); }
+  .detail-panel strong { color: var(--text); }
+
+  /* 30-day plan */
+  .progress-bar-wrap {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 18px;
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .bar-track {
+    flex: 1;
+    min-width: 220px;
+    height: 10px;
+    border-radius: 999px;
+    background: var(--surface-2);
+    overflow: hidden;
+  }
+  .bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #34d399, #38bdf8);
+    width: 0%;
+    transition: width 0.25s ease;
+  }
+  .week-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px 18px;
+    margin-bottom: 16px;
+  }
+  .week-card h2 { margin: 0 0 12px; font-size: 16px; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+  }
+  th, td {
+    text-align: left;
+    padding: 10px 10px;
+    border-top: 1px solid var(--border);
+    vertical-align: top;
+  }
+  th { color: var(--muted); font-weight: 600; border-top: none; }
+  tr.done td { opacity: 0.58; text-decoration: line-through; }
+  input[type="checkbox"] { width: 16px; height: 16px; cursor: pointer; accent-color: #34d399; }
+
+  /* Mock SA Questions */
+  .qa-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 18px;
+    margin-bottom: 12px;
+  }
+  .qa-card summary {
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 14.5px;
+  }
+  .qa-body {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+    font-size: 13.5px;
+    color: var(--muted);
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <h1>Angular Senior Interview — Mind Map & 30-Day Plan</h1>
+    <span class="badge">Angular v22.3.3 Active</span>
+  </div>
+  <div class="controls">
+    <button class="tab-btn active" data-tab="mindmap">Sơ đồ tư duy (Mind Map)</button>
+    <button class="tab-btn" data-tab="plan">Lộ trình 30 ngày</button>
+    <button class="tab-btn" data-tab="mock">10 Câu hỏi Mock SA</button>
+    <button class="theme-btn" id="themeBtn">Đổi giao diện</button>
+  </div>
+</header>
+
+<main>
+  <!-- VIEW 1: MIND MAP -->
+  <section id="view-mindmap" class="view active">
+    <p class="mm-hint">Bấm vào bất kỳ nhánh hoặc node nào để xem trọng tâm Senior & câu hỏi Solution Architect hay xoáy.</p>
+    <div class="mm-canvas-wrap" id="mmWrap">
+      <svg class="mm-lines" id="mmLines"></svg>
+      <div class="mm-grid" id="mmGrid">
+        <div class="side-col left" id="leftCol"></div>
+        <div class="center-node" id="centerNode">
+          Angular Senior<br/>(v22.3.3)
+          <small>6 Trụ cột • Lộ trình 30 ngày</small>
+        </div>
+        <div class="side-col right" id="rightCol"></div>
+      </div>
+    </div>
+    <div class="detail-panel" id="detailPanel">
+      <h3>Chọn một node trên Mind Map để xem chi tiết</h3>
+      <p>Mẹo phỏng vấn cấp độ Senior/SA: Trả lời theo 4 bước <strong>Định nghĩa ngắn → Cơ chế bên dưới → Trade-off → Kinh nghiệm thực chiến</strong>.</p>
+    </div>
+  </section>
+
+  <!-- VIEW 2: 30-DAY PLAN -->
+  <section id="view-plan" class="view">
+    <div class="progress-bar-wrap">
+      <div><strong>Tiến độ ôn tập 30 ngày:</strong> <span id="progressText">0 / 30 ngày (0%)</span></div>
+      <div class="bar-track"><div class="bar-fill" id="progressFill"></div></div>
+    </div>
+    <div id="planContainer"></div>
+  </section>
+
+  <!-- VIEW 3: MOCK QUESTIONS -->
+  <section id="view-mock" class="view">
+    <div id="mockContainer"></div>
+  </section>
+</main>
+
+<script>
+const BRANCHES = [
+  {
+    id: "b1", side: "left", color: "var(--c1)",
+    title: "1. Reactivity & Core (v22)",
+    focus: "Nắm sâu cơ chế Signals, graph phụ thuộc và sự chuyển dịch sang OnPush mặc định + Zoneless từ Angular v22.",
+    saQ: "Khi nâng cấp từ Angular cũ lên v22 (OnPush mặc định), vì sao một số component không re-render và bạn xử lý thế nào?",
+    leaves: [
+      { title: "signal, computed, linkedSignal, effect", focus: "computed lazy + memoized; ưu tiên linkedSignal thay vì dùng effect để sync state.", saQ: "Tại sao không nên dùng effect() để cập nhật signal khác? Khi nào mới dùng effect?" },
+      { title: "Signal APIs: input, output, model, viewChild", focus: "Thay @Input/@ViewChild cũ bằng API thuần signal, bỏ ngOnChanges rườm rà.", saQ: "input.required() và model() giải quyết vấn đề gì về type safety và two-way binding?" },
+      { title: "OnPush mặc định từ v22 vs Eager", focus: "Từ v22 component mặc định OnPush; chế độ check toàn cây cũ chuyển sang ChangeDetectionStrategy.Eager.", saQ: "Liệt kê đủ 4 điều kiện khiến component OnPush được kiểm tra lại." },
+      { title: "Zoneless Architecture & CD Cycle", focus: "Loại bỏ monkey-patching của Zone.js, giảm overhead và kích thước bundle, dựa vào Signal notifications.", saQ: "Khi bỏ Zone.js, chuyện gì xảy ra với setTimeout hoặc thư viện ngoài cập nhật DOM?" }
+    ]
+  },
+  {
+    id: "b2", side: "left", color: "var(--c2)",
+    title: "2. Async & RxJS Interop",
+    focus: "Phân ranh giới rõ ràng: UI state đồng bộ dùng Signals; luồng sự kiện/orchestration theo thời gian dùng RxJS.",
+    saQ: "Khi nào giữ nguyên RxJS thay vì cố chuyển tất cả sang Signals?",
+    leaves: [
+      { title: "resource & httpResource (v22 Stable)", focus: "Quản lý async state (value, isLoading, error, reload) trực tiếp dưới dạng Signal, tự hủy request cũ.", saQ: "httpResource khác gì pattern HttpClient + switchMap + AsyncPipe?" },
+      { title: "toSignal & toObservable Interop", focus: "Lưu ý injection context, initialValue, và cơ chế effect-based batching của toObservable.", saQ: "Nếu signal thay đổi 3 lần liên tiếp trong cùng một microtask, toObservable phát ra bao nhiêu giá trị?" },
+      { title: "switchMap, exhaustMap, concatMap, mergeMap", focus: "Chọn đúng operator tránh race condition (typeahead, double-submit, queue thứ tự, batch song song).", saQ: "Nút Thanh toán bấm liên tục 5 lần: dùng operator nào và vì sao?" },
+      { title: "catchError, retry, shareReplay & Leak", focus: "Đặt catchError trong inner Observable để stream cha không chết; shareReplay({ bufferSize: 1, refCount: true }).", saQ: "Vì sao shareReplay(1) không truyền refCount: true dễ gây memory leak?" }
+    ]
+  },
+  {
+    id: "b3", side: "left", color: "var(--c3)",
+    title: "3. Kiến trúc, DI & Routing",
+    focus: "Thiết kế hệ thống scalable, tách lớp sạch, hiểu sâu Injector tree và functional APIs.",
+    saQ: "Thiết kế luồng refresh access token cho nhiều API gọi song song khi token hết hạn.",
+    leaves: [
+      { title: "ElementInjector vs EnvironmentInjector", focus: "Thứ tự phân giải dependency từ Element tree lên Environment tree; providers vs viewProviders.", saQ: "Khi cung cấp service trong @Component({ providers: [...] }), component con và ng-content có thấy cùng instance không?" },
+      { title: "inject(), InjectionToken & Multi-providers", focus: "inject() cho phép tách logic tái sử dụng dạng functional composition thay vì kế thừa class.", saQ: "multi: true dùng trong tình huống kiến trúc nào ngoài HTTP_INTERCEPTORS?" },
+      { title: "Standalone, Lazy Routes & Functional Guards", focus: "loadComponent, loadChildren, CanActivateFn, CanMatchFn và route-level providers.", saQ: "CanActivateFn khác gì CanMatchFn khi chọn route?" },
+      { title: "HttpInterceptorFn & NgRx SignalStore", focus: "Chọn giữa Service + Signals, NgRx SignalStore và NgRx Store theo quy mô domain & team.", saQ: "Khi nào NgRx Redux store vẫn đáng dùng hơn Service + Signals?" }
+    ]
+  },
+  {
+    id: "b4", side: "right", color: "var(--c4)",
+    title: "4. Forms, Template & A11y",
+    focus: "Làm chủ Signal Forms (v22 stable), Control Flow mới và tiêu chuẩn Accessibility.",
+    saQ: "Đánh giá chi phí và cách chuyển dần từ Reactive Forms lớn sang Signal Forms.",
+    leaves: [
+      { title: "Signal Forms (v22 Stable) vs Reactive Forms", focus: "Form thuần signal, type-safe, declarative schema validation, FieldState và SignalFormControl interop.", saQ: "Signal Forms giải quyết nỗi đau nào của Reactive Forms truyền thống?" },
+      { title: "ControlValueAccessor & Custom Validators", focus: "Tích hợp custom UI component vào form hệ thống cũ, cross-field và async validation.", saQ: "Cách tránh gọi API lặp lại khi viết AsyncValidator cho ô kiểm tra email trùng?" },
+      { title: "Control Flow: @if, @for track, @switch", focus: "Cú pháp built-in không cần import CommonModule; hỗ trợ multi-case @switch và biến cục bộ @let.", saQ: "Dùng track $index cho danh sách có thêm/xóa/sắp xếp gây hậu quả gì?" },
+      { title: "Angular Aria (v22 Stable) & i18n", focus: "Primitives chuẩn WAI-ARIA không phụ thuộc CSS; chiến lược đa ngôn ngữ build-time vs runtime.", saQ: "Angular Aria khác gì Angular Material về trách nhiệm UI và styling?" }
+    ]
+  },
+  {
+    id: "b5", side: "right", color: "var(--c5)",
+    title: "5. Performance & SSR",
+    focus: "Tối ưu Core Web Vitals (LCP, INP, CLS), giảm initial bundle và triển khai Hydration an toàn.",
+    saQ: "Trang dashboard nặng tải chậm (LCP 4.5s, INP kém): bạn điều tra và tối ưu theo thứ tự nào?",
+    leaves: [
+      { title: "@defer Views & Bundle Budgeting", focus: "Chia chunk ngay cấp template với on viewport, on interaction, on idle, @placeholder/@loading.", saQ: "@defer khác gì lazy loading ở cấp Router?" },
+      { title: "Virtual Scroll, NgOptimizedImage, Web Vitals", focus: "CDK Virtual Scroll cho danh sách lớn, NgOptimizedImage priority cho ảnh LCP, kiểm soát bundle budget.", saQ: "Ảnh hero bị CLS và LCP chậm trên Angular SSR: cấu hình những gì?" },
+      { title: "Non-destructive & Incremental Hydration", focus: "Tái sử dụng DOM SSR thay vì hủy dựng lại; kết hợp @defer để hydrate từng phần theo nhu cầu.", saQ: "Incremental Hydration giúp cải thiện chỉ số Web Vitals nào nhiều nhất?" },
+      { title: "Event Replay & Hydration Mismatch", focus: "Lưu lại click của user trước khi JS tải xong; dùng afterNextRender để thao tác DOM an toàn.", saQ: "Nguyên nhân phổ biến gây Hydration Mismatch trong code thực tế?" }
+    ]
+  },
+  {
+    id: "b6", side: "right", color: "var(--c6)",
+    title: "6. Quality, Security & Design",
+    focus: "Tư duy kỹ thuật trưởng nhóm/SA: testing, bảo mật, kiến trúc monorepo và lộ trình nâng cấp.",
+    saQ: "Lập kế hoạch migrate một hệ thống Angular 16 (NgModule + Zone.js) của team 10 người lên Angular v22.",
+    leaves: [
+      { title: "Testing Signals & HttpTestingController", focus: "TestBed.flushEffects(), kiểm thử computed/signal state, mock functional guards và interceptors.", saQ: "Làm sao unit test một HttpInterceptorFn mà không phụ thuộc backend thật?" },
+      { title: "XSS, DomSanitizer, CSP & Error Handling", focus: "Cơ chế auto-sanitization của Angular, rủi ro bypassSecurityTrustHtml, ErrorHandler toàn cục.", saQ: "Khi bắt buộc render HTML từ CMS giàu định dạng, làm sao bảo vệ XSS?" },
+      { title: "Nx Monorepo & Microfrontends", focus: "Phân ranh feature/ui/data-access/util libs, enforce module boundaries, Compiler ABI stability.", saQ: "Khi nào nên chọn Nx Monorepo thay vì tách Microfrontends?" },
+      { title: "Chiến lược Migrate Legacy lên v22", focus: "Nâng dần theo major version bằng ng update, giữ Eager tạm thời, chuyển dần từng feature sang OnPush/Signals.", saQ: "Làm sao đảm bảo team vẫn ra feature mới song song với việc migrate lên v22?" }
+    ]
+  }
+];
+
+const WEEKS = [
+  {
+    title: "Tuần 1 (Ngày 1–7): Reactivity, Signals & Change Detection v22",
+    days: [
+      [1, "Toàn cảnh Angular v22", "Nắm vòng đời v22 Active / v21 LTS, tổng quan điểm mới v22 (OnPush default, Signal Forms, resource/httpResource, Angular Aria)."],
+      [2, "signal() & computed()", "Hiểu đồ thị phụ thuộc, cơ chế lazy evaluation và memoization của computed."],
+      [3, "linkedSignal() & effect()", "Phân biệt state dẫn xuất (computed/linkedSignal) với side effect (effect); tránh anti-pattern sync state bằng effect."],
+      [4, "Signal Component APIs", "Thực hành input(), input.required(), output(), model(), viewChild(), contentChild()."],
+      [5, "Change Detection & Zoneless", "So sánh Zone.js (Eager) vs OnPush mặc định (v22) vs Zoneless; nắm đủ 4 điều kiện trigger check."],
+      [6, "Template Control Flow", "Thành thạo @if, @for (hiểu sâu track), @switch multi-case, @let."],
+      [7, "Tổng kết & Lab Tuần 1", "Tự chuyển một feature nhỏ từ NgModule + Eager sang Standalone + Signals + Zoneless."]
+    ]
+  },
+  {
+    title: "Tuần 2 (Ngày 8–14): RxJS Chuyên sâu, Async Reactivity & Interop",
+    days: [
+      [8, "Signals vs RxJS", "Phân biệt synchronous UI state vs async event stream; Cold vs Hot Observables, Subjects."],
+      [9, "Higher-order Mapping", "Thực chiến switchMap, exhaustMap, concatMap, mergeMap qua 4 tình huống UI."],
+      [10, "Error & Lifecycle RxJS", "Đặt catchError đúng tầng, retry backoff, takeUntilDestroyed() và DestroyRef."],
+      [11, "Multicasting & Memory Leak", "Phân biệt shareReplay(1) với refCount: true/false; dò và xử lý subscription leak."],
+      [12, "resource() & httpResource", "Dùng API v22 stable quản lý loading/error/value/reload và tự hủy request cũ."],
+      [13, "RxJS <-> Signals Interop", "toSignal() (initialValue, requireSync) và toObservable() (timing theo effect)."],
+      [14, "Tổng kết & Drill Tuần 2", "Giải 5 bài toán race condition, typeahead search và cache dữ liệu bằng cả RxJS và httpResource."]
+    ]
+  },
+  {
+    title: "Tuần 3 (Ngày 15–21): Kiến trúc, DI, Routing, Forms & State",
+    days: [
+      [15, "DI Hierarchy", "ElementInjector vs EnvironmentInjector; providers vs viewProviders; optional/self/skipSelf/host."],
+      [16, "inject() & InjectionToken", "Tái sử dụng logic bằng composition functions với inject(), InjectionToken factory, multi-providers."],
+      [17, "Standalone & Routing", "loadComponent, loadChildren, functional guards (CanActivateFn, CanMatchFn), trade-off Resolver."],
+      [18, "HTTP & Interceptors", "HttpInterceptorFn: xử lý auth refresh token đồng thời nhiều request, caching, retry."],
+      [19, "Signal Forms (v22 Stable)", "Schema validation, FieldState, tương thích form cũ qua SignalFormControl."],
+      [20, "Reactive Forms & CVA", "Viết custom ControlValueAccessor, cross-field validation & async validator tránh gọi API dư."],
+      [21, "State Management", "So sánh Service + Signals, NgRx SignalStore, NgRx Store theo độ phức tạp domain."]
+    ]
+  },
+  {
+    title: "Tuần 4 (Ngày 22–30): Performance, SSR, Testing, Security & System Design",
+    days: [
+      [22, "Deferrable Views (@defer)", "Giảm initial bundle với on viewport, on interaction, on idle, @placeholder/@loading/@error."],
+      [23, "Performance & Web Vitals", "Tối ưu LCP, INP, CLS; NgOptimizedImage, CDK Virtual Scroll, bundle budget."],
+      [24, "SSR & Hydration", "Non-destructive & Incremental Hydration, Event Replay, tránh Hydration Mismatch với afterNextRender."],
+      [25, "Angular Aria, i18n & Security", "Angular Aria (v22 stable), XSS/DomSanitizer, CSP, CSRF, Global ErrorHandler."],
+      [26, "Testing Chuyên sâu", "Test Signals, TestBed.flushEffects(), HttpTestingController, mock functional guards/interceptors."],
+      [27, "Monorepo & Microfrontends", "Kiến trúc Nx (feature/ui/data-access/util), module boundary rules, Compiler ABI stability."],
+      [28, "Migration lên Angular v22", "Lộ trình nâng cấp app v15–v18 (NgModule + Zone.js) lên v22 từng bước không gián đoạn feature."],
+      [29, "Mock Interview Toàn Diện", "Trả lời bấm giờ 2 phút/câu bộ 10 câu Senior + 1 bài System Design dashboard enterprise."],
+      [30, "Chốt Mind Map & Behavioral", "Rà lại 6 trụ cột Mind Map + chuẩn bị 3 câu chuyện dự án theo khung STAR."]
+    ]
+  }
+];
+
+const MOCK_QA = [
+  ["1. Vì sao Angular v22 chuyển OnPush làm mặc định và cần chú ý bẫy gì khi nâng cấp codebase cũ?",
+   "OnPush giúp Angular chỉ kiểm tra nhánh component khi input đổi reference, signal đọc trong template đổi, event nội bộ bắn ra hoặc markForCheck(). Bẫy lớn nhất ở app cũ là mutate trực tiếp object/array hoặc cập nhật biến thường từ callback ngoài mà không dùng Signal/Observable; khi migrate cần dùng ng update gắn tạm ChangeDetectionStrategy.Eager rồi chuyển dần từng feature."],
+  ["2. Khi nào dùng computed(), linkedSignal(), và khi nào mới thực sự cần effect()?",
+   "Dùng computed() cho giá trị dẫn xuất chỉ đọc (pure, memoized). Dùng linkedSignal() khi state có thể tự ghi đè bởi user nhưng vẫn tự reset theo một nguồn signal khác (ví dụ reset trang về 1 khi đổi bộ lọc). Chỉ dùng effect() cho side effect ra ngoài đồ thị reactive như log, sync localStorage hoặc vẽ canvas."],
+  ["3. httpResource / resource giải quyết điểm yếu gì của pattern HttpClient + switchMap + toSignal?",
+   "Nó gói sẵn trạng thái value, isLoading, error, reload() dưới dạng Signals đồng bộ, tự động theo dõi signal tham số và tự hủy request trước đó khi tham số đổi, giảm boilerplate Subscription và giảm phụ thuộc RxJS cho các ca fetch dữ liệu đọc đơn giản."],
+  ["4. Phân biệt switchMap, mergeMap, concatMap, exhaustMap qua 4 tình huống UI thực tế.",
+   "switchMap: ô tìm kiếm typeahead (hủy request cũ). exhaustMap: nút Submit/Login (bỏ qua click mới khi request đang chạy). concatMap: hàng đợi lưu tuần tự từng bước kéo thả. mergeMap: tải song song nhiều file độc lập."],
+  ["5. shareReplay(1) thiếu refCount: true có thể gây memory leak hoặc stale state thế nào?",
+   "Mặc định refCount là false, nghĩa là ngay cả khi tất cả subscriber đã hủy (component destroy), ReplaySubject bên trong vẫn giữ reference tới source Observable và cache mãi mãi, vừa rò rỉ bộ nhớ nếu source là interval/subject dài hạn, vừa giữ dữ liệu cũ cho lần mở lại sau."],
+  ["6. Mô tả thứ tự phân giải dependency giữa ElementInjector và EnvironmentInjector.",
+   "Angular tìm từ ElementInjector của chính component hiện tại leo dần lên các component cha trong DOM tree; nếu không thấy mới nhảy sang EnvironmentInjector (route providers -> root injector -> platform -> null). Resolution modifiers (Self, SkipSelf, Host, Optional) giúp giới hạn phạm vi tìm kiếm này."],
+  ["7. @defer khác gì lazy loading ở cấp Router và phối hợp với Incremental Hydration ra sao?",
+   "Router lazy loading tách chunk theo URL route; còn @defer tách chunk tới tận cấp từng khối UI bên trong một trang (chỉ tải JS khi cuộn tới hoặc tương tác). Với SSR, Incremental Hydration tận dụng ranh giới @defer để hoãn hydrate phần JS nặng cho tới khi trigger kích hoạt, giúp giảm mạnh TBT và cải thiện INP."],
+  ["8. Những nguyên nhân gây Hydration Mismatch phổ biến khi triển khai SSR và cách phòng tránh?",
+   "Thường do code đọc window/document/localStorage trực tiếp trong render, thư viện ngoài tự sửa DOM trước lúc hydrate, hoặc dữ liệu sinh ngẫu nhiên/Date.now() khác nhau giữa server và client. Cách tránh: dùng isPlatformBrowser, afterNextRender(), TransferState và giữ cấu trúc HTML khớp 100%."],
+  ["9. Tiêu chí chọn Service + Signals, NgRx SignalStore hay NgRx Store cho dự án mới?",
+   "App vừa/nhỏ ít state chia sẻ: Service + Signals. App trung bình-lớn cần cấu trúc tính năng rõ ràng, reactive hooks, plugins/entities nhẹ nhàng: NgRx SignalStore. Hệ thống cực lớn nhiều team, cần audit log/time-travel/event-driven chặt chẽ qua Redux actions/effects: NgRx Store."],
+  ["10. Thiết kế lộ trình migrate an toàn một ứng dụng lớn dùng NgModule + Zone.js lên Angular v22 cho team 8–10 người.",
+   "Bước 1: Nâng từng major version bằng ng update kèm test hồi quy tự động. Bước 2: Giữ ChangeDetectionStrategy.Eager qua schematic để không vỡ UI cũ. Bước 3: Chạy schematic chuyển Standalone Components và Router lazy loading. Bước 4: Áp dụng Signals, Signal Forms và OnPush bắt buộc cho code mới; chuyển dần các module lõi rồi mới tắt Zone.js (provideZonelessChangeDetection)."]
+];
+
+// Render Mind Map DOM
+function buildMindMap() {
+  const leftCol = document.getElementById("leftCol");
+  const rightCol = document.getElementById("rightCol");
+  BRANCHES.forEach(br => {
+    const branchEl = document.createElement("div");
+    branchEl.className = "branch";
+    branchEl.style.setProperty("--branch-color", br.color);
+
+    const pillar = document.createElement("div");
+    pillar.className = "pillar-node";
+    pillar.id = "pillar-" + br.id;
+    pillar.textContent = br.title;
+    pillar.onclick = () => selectNode(pillar, br.title, br.focus, br.saQ);
+
+    const leavesEl = document.createElement("div");
+    leavesEl.className = "leaves";
+    br.leaves.forEach((lf, idx) => {
+      const leaf = document.createElement("div");
+      leaf.className = "leaf-node";
+      leaf.id = `${br.id}-leaf-${idx}`;
+      leaf.textContent = lf.title;
+      leaf.onclick = () => selectNode(leaf, `${br.title} → ${lf.title}`, lf.focus, lf.saQ);
+      leavesEl.appendChild(leaf);
+    });
+
+    branchEl.appendChild(pillar);
+    branchEl.appendChild(leavesEl);
+    (br.side === "left" ? leftCol : rightCol).appendChild(branchEl);
+  });
+}
+
+function selectNode(el, title, focus, saQ) {
+  document.querySelectorAll(".selected").forEach(n => n.classList.remove("selected"));
+  el.classList.add("selected");
+  document.getElementById("detailPanel").innerHTML = `
+    <h3>${title}</h3>
+    <p><strong>Trọng tâm Senior:</strong> ${focus}</p>
+    <p><strong>Câu hỏi SA hay xoáy:</strong> ${saQ}</p>
+  `;
+}
+
+function drawLines() {
+  const svg = document.getElementById("mmLines");
+  const wrap = document.getElementById("mmWrap");
+  const center = document.getElementById("centerNode");
+  if (!wrap || !center || wrap.offsetParent === null) return;
+
+  const wr = wrap.getBoundingClientRect();
+  const cr = center.getBoundingClientRect();
+  const cx = cr.left - wr.left + cr.width / 2;
+  const cy = cr.top - wr.top + cr.height / 2;
+
+  svg.setAttribute("viewBox", `0 0 ${wrap.scrollWidth} ${wrap.scrollHeight}`);
+  svg.innerHTML = "";
+
+  const addPath = (x1, y1, x2, y2, color, width) => {
+    const dx = (x2 - x1) * 0.5;
+    const p = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    p.setAttribute("d", `M ${x1} ${y1} C ${x1 + dx} ${y1}, ${x2 - dx} ${y2}, ${x2} ${y2}`);
+    p.setAttribute("fill", "none");
+    p.setAttribute("stroke", color);
+    p.setAttribute("stroke-width", width);
+    p.setAttribute("stroke-opacity", "0.65");
+    svg.appendChild(p);
+  };
+
+  BRANCHES.forEach(br => {
+    const pillar = document.getElementById("pillar-" + br.id);
+    if (!pillar) return;
+    const pr = pillar.getBoundingClientRect();
+    const px = br.side === "left" ? (pr.right - wr.left) : (pr.left - wr.left);
+    const py = pr.top - wr.top + pr.height / 2;
+    const cEdgeX = br.side === "left" ? (cr.left - wr.left) : (cr.right - wr.left);
+    addPath(cEdgeX, cy, px, py, br.color, 2.5);
+
+    const pOutX = br.side === "left" ? (pr.left - wr.left) : (pr.right - wr.left);
+    br.leaves.forEach((_, idx) => {
+      const leaf = document.getElementById(`${br.id}-leaf-${idx}`);
+      if (!leaf) return;
+      const lr = leaf.getBoundingClientRect();
+      const lx = br.side === "left" ? (lr.right - wr.left) : (lr.left - wr.left);
+      const ly = lr.top - wr.top + lr.height / 2;
+      addPath(pOutX, py, lx, ly, br.color, 1.5);
+    });
+  });
+}
+
+// Render 30-day plan with localStorage persistence
+const STORAGE_KEY = "ng_v22_senior_30day_progress";
+let checkedDays = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"));
+
+function renderPlan() {
+  const container = document.getElementById("planContainer");
+  container.innerHTML = "";
+  WEEKS.forEach(week => {
+    const card = document.createElement("div");
+    card.className = "week-card";
+    card.innerHTML = `<h2>${week.title}</h2>`;
+    const table = document.createElement("table");
+    table.innerHTML = `<thead><tr><th style="width:42px">Xong</th><th style="width:80px">Ngày</th><th style="width:240px">Chủ đề</th><th>Mục tiêu & Thực hành</th></tr></thead>`;
+    const tbody = document.createElement("tbody");
+    week.days.forEach(([day, topic, goal]) => {
+      const tr = document.createElement("tr");
+      const isDone = checkedDays.has(day);
+      if (isDone) tr.classList.add("done");
+      tr.innerHTML = `
+        <td><input type="checkbox" ${isDone ? "checked" : ""} /></td>
+        <td><strong>Ngày ${day}</strong></td>
+        <td>${topic}</td>
+        <td>${goal}</td>
+      `;
+      tr.querySelector("input").addEventListener("change", (e) => {
+        if (e.target.checked) checkedDays.add(day);
+        else checkedDays.delete(day);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify([...checkedDays]));
+        tr.classList.toggle("done", e.target.checked);
+        updateProgress();
+      });
+      tbody.appendChild(tr);
+    });
+    table.appendChild(tbody);
+    card.appendChild(table);
+    container.appendChild(card);
+  });
+  updateProgress();
+}
+
+function updateProgress() {
+  const count = checkedDays.size;
+  const pct = Math.round((count / 30) * 100);
+  document.getElementById("progressText").textContent = `${count} / 30 ngày (${pct}%)`;
+  document.getElementById("progressFill").style.width = `${pct}%`;
+}
+
+function renderMocks() {
+  const container = document.getElementById("mockContainer");
+  MOCK_QA.forEach(([q, a]) => {
+    const det = document.createElement("details");
+    det.className = "qa-card";
+    det.innerHTML = `<summary>${q}</summary><div class="qa-body">${a}</div>`;
+    container.appendChild(det);
+  });
+}
+
+// Tabs & Theme
+document.querySelectorAll(".tab-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+    document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+    btn.classList.add("active");
+    document.getElementById("view-" + btn.dataset.tab).classList.add("active");
+    if (btn.dataset.tab === "mindmap") requestAnimationFrame(drawLines);
+  });
+});
+
+document.getElementById("themeBtn").addEventListener("click", () => {
+  const cur = document.documentElement.getAttribute("data-theme");
+  document.documentElement.setAttribute("data-theme", cur === "light" ? "" : "light");
+  requestAnimationFrame(drawLines);
+});
+
+buildMindMap();
+renderPlan();
+renderMocks();
+window.addEventListener("load", () => requestAnimationFrame(drawLines));
+window.addEventListener("resize", () => requestAnimationFrame(drawLines));
+setTimeout(drawLines, 60);
+</script>
+</body>
+</html>
