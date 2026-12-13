@@ -1,110 +1,87 @@
-# Lộ Trình 30 Ngày: Angular Senior (v22) + Java Backend Từ Số 0
+# Lộ Trình 30 Ngày Tinh Gọn (Value-First): Angular Senior v22 + Java Từ Số 0
 
-> **Định hướng thực tế theo xuất phát điểm**:
-> - **Frontend — Angular Senior (v22.3.3)**: Đi sâu kiến trúc, reactivity (`Signals`, `OnPush` mặc định), RxJS, hiệu năng & trả lời chuẩn Senior.
-> - **Backend — Java từ con số 0 (chưa biết OOP)**: Học từ gốc rễ **OOP → tư duy luồng Request/Database → Spring Boot vừa đủ dùng**, **tập trung câu hỏi tư duy giải quyết vấn đề** (tại sao thiết kế vậy, xử lý tình huống gì), không học vẹt cú pháp hay nhồi chi tiết nội bộ quá sâu.
-> - **Nhịp học**: **45–60 phút/ngày trong 30 ngày** (chia đều giữa giữ phong độ Angular Senior và xây gốc Backend bằng tư duy).
+> **Triết lý bản tinh gọn**: Không ôm đồm lý thuyết hàn lâm. Chỉ giữ **20% cốt lõi tạo ra 80% giá trị thực tế** cho sản phẩm và buổi phỏng vấn, với nhịp **30–45 phút/ngày** (có ngày đệm thực hành để không bị quá tải).
 
 ---
 
-## Phần 1: Mind Map Lộ Trình (Angular Senior + Backend Tư Duy Từ Gốc)
+## Phần 1: Mind Map Tinh Gọn — Chỉ Giữ Thứ Tạo Ra Value
 
 ```mermaid
 flowchart LR
-    root["Lộ trình 30 ngày: Angular Senior + Java Từ Số 0"]
+    root["30 Ngày Tinh Gọn: Value-First"]
 
-    root --> FE["Mũi nhọn 1: Angular Senior v22"]
-    FE --> FE1["Reactivity: Signals, OnPush mặc định, Zoneless"]
-    FE --> FE2["Async: httpResource, RxJS Mapping & Memory Leak"]
-    FE --> FE3["Kiến trúc & Perf: DI Tree, @defer, SSR Hydration"]
+    root --> FE["Angular Senior v22 (3 Trụ Cốt)"]
+    FE --> FE1["Nhanh hơn: OnPush mặc định, Signals, @defer"]
+    FE --> FE2["Ít bug hơn: switchMap, exhaustMap, chống leak, httpResource"]
+    FE --> FE3["Dễ bảo trì: Standalone, inject, tách State khỏi UI"]
 
-    root --> BE0["Gốc rễ Backend: Bắt đầu từ số 0"]
-    BE0 --> BE0a["OOP nền tảng: Class, Object & 4 tính chất"]
-    BE0 --> BE0b["Đối chiếu TypeScript/Angular sang Java"]
-    BE0 --> BE0c["Luồng Web: Browser -> API -> Service -> DB"]
+    root --> BE["Java Backend Từ Số 0 (3 Trụ Cốt)"]
+    BE --> BE1["OOP tối giản: Đóng gói, Interface, Đa hình và DI"]
+    BE --> BE2["Code sạch 3 tầng: Controller - Service - Repository"]
+    BE --> BE3["An toàn dữ liệu: Validate Server, Transaction, Chống âm kho & bấm đúp"]
 
-    root --> BE1["Backend Thực Chiến (Spring Boot & Data)"]
-    BE1 --> BE1a["REST API, JSON, Status Code & Validation"]
-    BE1 --> BE1b["Database: Bảng, Quan hệ, Transaction, Index"]
-    BE1 --> BE1c["Auth & Bảo mật: JWT, Cookie, CORS, SQLi"]
-
-    root --> MIND["Tư duy Phỏng vấn Backend"]
-    MIND --> M1["Tại sao tách 3 tầng Controller-Service-Repo?"]
-    MIND --> M2["Chống double-click, sửa đè dữ liệu & lỗi mạng"]
-    MIND --> M3["Phân chia trách nhiệm giữa Frontend vs Backend"]
+    root --> FS["Phối Hợp FE - BE Tạo Sản Phẩm"]
+    FS --> FS1["Phân trang, tránh query lặp và Format lỗi chuẩn"]
+    FS --> FS2["Bảo mật gốc: Auth Token, CORS, Hash mật khẩu, SQL tham số hóa"]
 ```
 
 ---
 
-## Phần 2: Kế Hoạch Chi Tiết 30 Ngày (Từ Gốc OOP Đến Tư Duy Hệ Thống)
+## Phần 2: Kế Hoạch 30 Ngày (30–45 phút/ngày, Nhẹ Nhàng Mà Thực Chiến)
 
-### Tuần 1 (Ngày 1–7): Giữ Nhịp Angular v22 + Làm Quen OOP Từ Số 0
-> **Mẹo bắc cầu**: Thực tế khi code `Service`, `Component`, `interface` trong Angular/TypeScript là bạn đã chạm vào OOP rồi — tuần này chỉ gọi đúng tên bản chất và viết lại bằng tư duy Java.
-
-| Ngày | Mảng | Chủ đề | Tư duy cốt lõi cần nắm |
+### Tuần 1 (Ngày 1–7): Giữ Chuẩn Angular v22 + Đúng 3 Ý OOP Cốt Lõi
+| Ngày | Mảng | Chủ đề tinh gọn | Giá trị thực tế mang lại |
 | :--- | :--- | :--- | :--- |
-| **Ngày 1** | Angular | Bức tranh Angular v22 | `OnPush` mặc định vs `Eager`, `signal()`, `computed()`, `linkedSignal()`. |
-| **Ngày 2** | Java (Số 0) | Tư duy Class & Object | Class là "bản thiết kế", Object là "căn nhà thật"; biến (state) + hàm (behavior); constructor là gì. |
-| **Ngày 3** | Java (Số 0) | 4 tính chất OOP (Phần 1) | **Đóng gói** (`private` + getter/setter để bảo vệ dữ liệu khỏi sửa bậy) & **Kế thừa** (tái sử dụng có kiểm soát). |
-| **Ngày 4** | Java (Số 0) | 4 tính chất OOP (Phần 2) | **Trừu tượng** (`interface` làm bản hợp đồng giữa các module) & **Đa hình** (cùng 1 lệnh gọi, nhiều cách xử lý — liên hệ trực tiếp `DI` của Angular!). |
-| **Ngày 5** | Angular | Signal APIs & Zoneless | `input()`, `output()`, `model()`, cơ chế Change Detection không cần Zone.js. |
-| **Ngày 6** | Java (Số 0) | Kiểu dữ liệu & Collections cơ bản | Tại sao Java ép kiểu chặt (`List`, `Map`, `Set`); khi nào dùng `List` (danh sách có thứ tự) vs `Map` (tra cứu nhanh theo key) vs `Set` (không trùng). |
-| **Ngày 7** | Tổng kết | Hỏi đáp tư duy Tuần 1 | SA hỏi xoáy: *"Tại sao Angular/Java đều dùng Interface + Dependency Injection thay vì `new` trực tiếp mọi chỗ?"* |
+| **Ngày 1** | Angular | Angular v22 cốt lõi (`OnPush` mặc định, `Signals`) | Giảm số lần render thừa, app mượt hơn ngay. |
+| **Ngày 2** | Angular | `computed()`, `linkedSignal()`, `effect()` | Phân biệt rõ dữ liệu tự tính với side effect để tránh vòng lặp lỗi. |
+| **Ngày 3** | Java (OOP) | **Đóng gói** (`Class` + `private` + hàm kiểm tra) | Bảo vệ dữ liệu nghiệp vụ không bị chỗ khác gán sai (ví dụ số tiền âm). |
+| **Ngày 4** | Java (OOP) | **Trừu tượng** (`Interface` làm hợp đồng) | Tách "cái cần làm" khỏi "cách làm", giống hệt `interface` ở TypeScript. |
+| **Ngày 5** | Java (OOP) | **Đa hình & DI** (`@Service` + `Interface`) | Dễ đổi cổng thanh toán/dịch vụ mà không phải sửa code đang chạy. |
+| **Ngày 6** | Java | Kiểu dữ liệu thực dụng (`List`, `Map`, `Record`/`DTO`) | Chọn đúng cấu trúc để gom và tra cứu dữ liệu gọn, không sai kiểu. |
+| **Ngày 7** | Tổng kết | Thực hành + Hỏi đáp SA Tuần 1 | Tự đối chiếu code Angular Service đang viết với Service trong Java. |
+
+### Tuần 2 (Ngày 8–14): Chống Bug Production Ở FE + Hiểu Luồng Request Ở BE
+| Ngày | Mảng | Chủ đề tinh gọn | Giá trị thực tế mang lại |
+| :--- | :--- | :--- | :--- |
+| **Ngày 8** | Angular | RxJS chống race & double-click | Dùng đúng `switchMap` (tìm kiếm) và `exhaustMap` (thanh toán/lưu). |
+| **Ngày 9** | Angular | `httpResource` (v22) & chống memory leak | Lấy API gọn bằng Signal hoặc dọn stream bằng `takeUntilDestroyed` / `refCount: true`. |
+| **Ngày 10** | Backend | Vòng đời 1 HTTP Request & Status Code | Hiểu request từ Angular đi qua Server → DB và trả đúng mã `200/201/400/401/403/409/500`. |
+| **Ngày 11** | Backend | Kiến trúc 3 tầng: Controller – Service – Repository | Tách rõ "lễ tân nhận request" khỏi "luật nghiệp vụ" và "đọc/ghi DB" để dễ sửa & dễ test. |
+| **Ngày 12** | Backend | Validate dữ liệu đầu vào ở Server | Tại sao FE kiểm tra rồi BE vẫn phải kiểm tra lại (tránh bypass qua Postman/curl). |
+| **Ngày 13** | Angular | `@for track`, `@defer` & Signal Forms (v22) | Giảm tải JS ban đầu, không giật DOM khi render danh sách dài. |
+| **Ngày 14** | Tổng kết | Thực hành + Hỏi đáp SA Tuần 2 | Giải bài toán: User bấm nút Đặt hàng 3 lần lúc mạng yếu — FE và BE xử lý gì? |
+
+### Tuần 3 (Ngày 15–21): Kiến Trúc Dễ Bảo Trì + Giữ Dữ Liệu Database Luôn Đúng
+| Ngày | Mảng | Chủ đề tinh gọn | Giá trị thực tế mang lại |
+| :--- | :--- | :--- | :--- |
+| **Ngày 15** | Angular | `Standalone`, `inject()`, Functional Guards | Tổ chức feature gọn nhẹ, chặn quyền truy cập đúng lúc trước khi tải module. |
+| **Ngày 16** | Database | Thiết kế bảng & quan hệ (1-N, N-N, Khóa ngoại) | Lưu dữ liệu sạch ngay từ đầu, tránh trùng lặp và lệch số liệu báo cáo. |
+| **Ngày 17** | Database | **Transaction** (làm trọn vẹn hoặc hoàn tác) | Tránh lỗi "trừ tiền xong chưa cộng điểm thì server sập". |
+| **Ngày 18** | Database | Chống bán âm kho / sửa đè dữ liệu | Tư duy xử lý khi 2 người bấm mua cùng 1 sản phẩm cuối cùng ở cùng thời điểm. |
+| **Ngày 19** | Database | Phân trang, Index cơ bản & tránh query trong vòng lặp | Giúp API danh sách chạy vài chục ms thay vì treo 5 giây (tránh lỗi N+1). |
+| **Ngày 20** | Angular | Quản lý State thực dụng (Signals vs SignalStore) | Không lạm dụng Redux/NgRx nặng nề khi chỉ cần Service + Signals là đủ. |
+| **Ngày 21** | Tổng kết | Thực hành + Hỏi đáp SA Tuần 3 | Thiết kế nhanh DB + API cho một màn hình giỏ hàng/đơn hàng thật. |
+
+### Tuần 4 (Ngày 22–30): Bảo Mật Thực Tế, Hiệu Năng & Luyện Phỏng Vấn SA
+| Ngày | Mảng | Chủ đề tinh gọn | Giá trị thực tế mang lại |
+| :--- | :--- | :--- | :--- |
+| **Ngày 22** | Bảo mật | Auth Flow: Token, Refresh Interceptor & Cookie | Phối hợp Angular `HttpInterceptorFn` với Backend khi token hết hạn giữa chừng. |
+| **Ngày 23** | Bảo mật | CORS, XSS (`DomSanitizer`), SQL Injection, Hash mật khẩu | Hiểu để không tạo lỗ hổng chết người và biết sửa lỗi CORS đúng bản chất. |
+| **Ngày 24** | Angular | Hiệu năng thực chiến & SSR Hydration cơ bản | Tối ưu ảnh (`NgOptimizedImage`), tránh Hydration Mismatch (`afterNextRender`). |
+| **Ngày 25** | Backend | Tách việc nặng chạy nền & Cache đơn giản | Đẩy gửi mail/xuất file ra nền để user không phải quay vòng chờ API. |
+| **Ngày 26** | Testing | Test chỗ đáng tiền nhất | Test logic nghiệp vụ ở `Service` (BE) và state/API mock ở Angular (FE). |
+| **Ngày 27** | Ghép nối | Luồng hoàn chỉnh 1 tính năng Fullstack | Đi từ giao diện Angular → REST API → Service/Transaction → DB → trả lỗi chuẩn. |
+| **Ngày 28** | Mock 1 | Phỏng vấn thử Angular Senior (30 phút) | Tập trung giải thích trade-off, hiệu năng và bug thực tế. |
+| **Ngày 29** | Mock 2 | Phỏng vấn thử Tư duy Backend (30 phút) | Tập trung tư duy dữ liệu, tách tầng, an toàn API (không đố cú pháp). |
+| **Ngày 30** | Chốt hạ | Rà lại Mind Map & 3 câu chuyện dự án | Chuẩn bị cách trả lời tự tin, thực tế và trung thực về phần Backend đang học. |
 
 ---
 
-### Tuần 2 (Ngày 8–14): Angular Async/RxJS + Tư Duy Cách Backend Vận Hành
-| Ngày | Mảng | Chủ đề | Tư duy cốt lõi cần nắm |
-| :--- | :--- | :--- | :--- |
-| **Ngày 8** | Angular | Control Flow & Signal Forms | `@for` với `track`, `@switch`, Signal Forms (v22 stable) vs Reactive Forms. |
-| **Ngày 9** | Backend (Gốc) | Một HTTP Request đi đâu về đâu? | Client (Angular) → DNS/HTTP → Server (Spring Boot) → Database → trả JSON & HTTP Status Code (200/201/400/401/403/404/409/500). |
-| **Ngày 10** | Backend (Gốc) | Kiến trúc 3 tầng (Layered) | **Controller** (đón & validate đầu vào) → **Service** (nghiệp vụ) → **Repository** (nói chuyện DB). Tại sao không viết hết SQL trong Controller? |
-| **Ngày 11** | Angular | RxJS Mapping & `httpResource` | `switchMap`, `exhaustMap`, `concatMap`, `mergeMap` và khi nào dùng `httpResource` (v22). |
-| **Ngày 12** | Backend (Gốc) | Spring Boot cơ bản bằng tư duy DI | Spring IoC Container & Bean thực chất giống hệt hệ thống `@Injectable({ providedIn: 'root' })` của Angular! |
-| **Ngày 13** | Backend (Gốc) | Thiết kế REST API chuẩn tư duy | Đặt tên resource, phân biệt `GET`/`POST`/`PUT`/`PATCH`/`DELETE`, thiết kế phân trang (pagination) và format lỗi trả về cho Angular dễ bắt. |
-| **Ngày 14** | Tổng kết | Hỏi đáp tư duy Tuần 2 | SA hỏi: *"Khi user nhấn nút Lưu ở Angular, làm sao phân chia trách nhiệm validate giữa Angular và Backend?"* |
+## Phần 3: 6 Câu Hỏi Tạo Value Hay Gặp Nhất
 
----
-
-### Tuần 3 (Ngày 15–21): Angular Kiến Trúc + Database & Tư Duy Dữ Liệu
-| Ngày | Mảng | Chủ đề | Tư duy cốt lõi cần nắm |
-| :--- | :--- | :--- | :--- |
-| **Ngày 15** | Angular | DI Hierarchy & Routing | `ElementInjector` vs `EnvironmentInjector`, `inject()`, Functional Guards (`CanActivateFn`, `CanMatchFn`). |
-| **Ngày 16** | Database (Gốc) | Tư duy Database Quan hệ (SQL) | Bảng, Primary Key, Foreign Key, quan hệ 1-1 / 1-N / N-N; chuẩn hóa dữ liệu để không bị trùng lặp và lệch số liệu. |
-| **Ngày 17** | Database (Gốc) | Index là gì theo tư duy thực tế? | Index giống "mục lục sách": giúp tìm `WHERE` nhanh, nhưng đánh quá nhiều index làm `INSERT/UPDATE` chậm đi — trade-off thế nào? |
-| **Ngày 18** | Backend | **Transaction (ACID)** | Bài toán chuyển tiền A → B: trừ tiền A xong mất điện chưa cộng B thì sao? Tư duy `@Transactional` (làm trọn vẹn hoặc hoàn tác tất cả). |
-| **Ngày 19** | Angular | `HttpInterceptorFn`, State & Leak | `shareReplay({ bufferSize: 1, refCount: true })`, refresh token interceptor, chọn Signals vs SignalStore vs NgRx. |
-| **Ngày 20** | Backend | Vấn đề hay gặp khi gọi DB | Hiểu bằng tư duy bài toán **N+1 query** (vào 1 trang danh sách 50 đơn hàng mà bắn 51 câu SQL!) và cách gộp query. |
-| **Ngày 21** | Tổng kết | Hỏi đáp tư duy Tuần 3 | SA hỏi: *"Hai người cùng bấm đặt mua chiếc áo cuối cùng trong kho lúc 12:00:00 — làm sao Backend không bán âm kho?"* |
-
----
-
-### Tuần 4 (Ngày 22–30): Bảo Mật, Hiệu Năng, Fullstack Mindset & Mock Interview
-| Ngày | Mảng | Chủ đề | Tư duy cốt lõi cần nắm |
-| :--- | :--- | :--- | :--- |
-| **Ngày 22** | Angular | Performance & `@defer` | Giảm bundle với `@defer`, Virtual Scroll, `NgOptimizedImage`, tối ưu LCP/INP/CLS. |
-| **Ngày 23** | Angular | SSR, Hydration & `Angular Aria` | Incremental Hydration, Event Replay, tránh Hydration Mismatch (`afterNextRender`). |
-| **Ngày 24** | Bảo mật | Xác thực & Phân quyền (AuthN vs AuthZ) | Session/Cookie vs JWT Token, tại sao không lưu mật khẩu dạng plain text (Hashing/Salt), CORS là gì (tại sao Postman gọi được mà Angular bị chặn?). |
-| **Ngày 25** | Tư duy BE | Bảo vệ API & Chống lỗi sản phẩm | SQL Injection (tại sao nối chuỗi SQL bị hack), Rate Limiting, Idempotency (bấm thanh toán 2 lần không bị trừ tiền 2 lần). |
-| **Ngày 26** | Tư duy BE | Caching & Bất đồng bộ (Queue) | Khi nào dữ liệu đọc nhiều ít đổi nên cache (Redis)? Khi nào việc nặng (gửi email, xuất PDF) nên đẩy ra chạy nền thay vì bắt Angular chờ? |
-| **Ngày 27** | Testing | Tư duy kiểm thử Fullstack | Angular test UI/Signals/HTTP mock; Backend tách unit test nghiệp vụ (Service) khỏi test DB/API; hiểu kim tự tháp test. |
-| **Ngày 28** | Ghép bức tranh | System Design Fullstack Cơ Bản | Thiết kế luồng hoàn chỉnh 1 tính năng thực tế (ví dụ: Hệ thống đặt lịch / quản lý đơn hàng) từ màn hình Angular → API Backend → Database. |
-| **Ngày 29** | Mock Test | Phỏng vấn thử với SA (2 phần) | Phần 1: Hỏi xoáy Angular Senior. Phần 2: Hỏi tư duy Backend & Fullstack (không đố mẹo cú pháp Java). |
-| **Ngày 30** | Chốt lại | Tổng duyệt Mind Map & Cách trả lời | Cách ứng xử thông minh khi gặp câu Backend chưa biết sâu: nói đúng phần tư duy/nguyên lý + liên hệ kinh nghiệm phối hợp với team Backend. |
-
----
-
-## Phần 3: Bộ 10 Câu Hỏi Tư Duy Phỏng Vấn (Angular Senior + Backend Gốc Rễ)
-
-> **Nguyên tắc trả lời cho câu hỏi Backend khi mới học**: Luôn đi từ **bài toán người dùng/dữ liệu → rủi ro nếu làm ngây thơ → giải pháp tư duy → trade-off**, không cần thuộc lòng tên class phức tạp.
-
-1. **Tư duy OOP**: OOP giải quyết vấn đề gì trong dự án lớn? Hãy ví dụ một `interface` + `DI` mà bạn đã dùng trong Angular và giải thích nó giống nguyên lý nào trong OOP.
-2. **Tư duy phân lớp**: Vì sao Backend chia thành Controller – Service – Repository thay vì viết tất cả vào 1 file cho nhanh?
-3. **Validation FE vs BE**: Angular đã validate form kỹ rồi, tại sao Backend vẫn bắt buộc phải validate lại lần nữa?
-4. **Concurrency & Kho hàng**: Có 1 sản phẩm tồn kho, 2 request từ 2 trình duyệt Angular bắn lên cùng mili-giây để mua — làm sao tránh bán thành `-1`?
-5. **Double Submit**: Người dùng mạng chập chờn bấm nút "Thanh toán" 3 lần — phía Angular xử lý gì và phía Backend xử lý gì để không thu tiền 3 lần?
-6. **Transaction**: Một thao tác tạo đơn hàng cần: (1) lưu đơn, (2) trừ tồn kho, (3) gửi email xác nhận. Bước nào nên nằm trong Database Transaction, bước nào nên tách ra chạy nền, tại sao?
-7. **Hiệu năng API chậm**: Trang danh sách của Angular gọi 1 API Backend mất 5 giây mới trả về — bạn nghĩ tới những nguyên nhân gì từ góc nhìn Fullstack (Network, Query N+1, thiếu Index, payload quá nặng, thiếu phân trang)?
-8. **CORS & Security**: Vì sao gọi API từ Postman thì chạy ngon nhưng gọi từ Angular trên trình duyệt lại báo lỗi CORS? Lỗi đó là lỗi ở trình duyệt hay ở Server?
-9. **Auth Token**: Khi Access Token hết hạn đúng lúc trang Angular đang gọi song song 4 API, điều gì xảy ra nếu không xử lý khéo và bạn phối hợp FE–BE thế nào?
-10. **Angular Senior v22**: Vì sao Angular v22 đổi mặc định sang `OnPush`, và bạn sẽ giải thích lợi ích của Signals + Zoneless cho một bạn Backend như thế nào?
+1. **OOP thực dụng**: Vì sao trong Backend nên giấu field `private` và giao tiếp qua `Interface` thay vì truy cập thẳng dữ liệu?
+2. **An toàn dữ liệu**: Tại sao FE validate rồi mà BE vẫn phải validate, và làm sao chống trừ tiền/tồn kho bị âm khi nhiều người bấm cùng lúc?
+3. **Hiệu năng API**: Một màn hình Angular tải danh sách chậm 5 giây — bạn kiểm tra những điểm nào ở cả FE lẫn BE?
+4. **Phối hợp FE–BE**: Xử lý nút Thanh toán bị bấm đúp và Access Token hết hạn giữa 4 request song song như thế nào?
+5. **Transaction**: Thao tác tạo đơn + trừ kho + gửi email nên đặt Transaction ở đâu và tách phần nào ra chạy nền?
+6. **Angular v22**: `OnPush` mặc định + Signals mang lại giá trị cụ thể gì cho tốc độ app và số lượng bug UI?
