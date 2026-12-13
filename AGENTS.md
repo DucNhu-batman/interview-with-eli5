@@ -1,6 +1,6 @@
 # AGENTS.md — Hướng dẫn cho Agent trong dự án Sổ tay eli5
 
-Xem chi tiết bộ quy tắc hoàn chỉnh tại [.agents/rules/eli5.md](file:///Users/duc/eli5/.agents/rules/eli5.md).
+Xem chi tiết bộ quy tắc hoàn chỉnh tại [.agents/rules/eli5.md](file:///Users/duc/eli5/.agents/rules/eli5.md) và quy tắc đóng vai Solution Architect phỏng vấn tại [.agents/rules/sa-interviewer.md](file:///Users/duc/eli5/.agents/rules/sa-interviewer.md).
 
 ## Tóm tắt nhanh các quy tắc cốt lõi:
 
